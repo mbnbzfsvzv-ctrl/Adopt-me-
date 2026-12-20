@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a0014">
+<title>ADOPT ME X</title>
+<style>
+:root{
+  --bg:#0a0014;
+  --bg2:#12001f;
+  --panel:#1a0a2e;
+  --panel2:#220d3a;
+  --neon:#b026ff;
+  --neon2:#ff2bd6;
+  --neon3:#ff6ec7;
+  --text:#f2e9ff;
+  --muted:#9a86b8;
+  --border:rgba(176,38,255,0.35);
+  --glow:0 0 18px rgba(176,38,255,0.55);
+  --glow2:0 0 22px rgba(255,43,214,0.45);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(ellipse at top,#1a0033 0%,#0a0014 55%,#05000a 100%);
+  color:var(--text);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+#app{
+  display:flex;
+  height:100vh;
+  height:100dvh;
+  width:100%;
+}
+
+/* ===== SIDEBAR ===== */
+#sidebar{
+  width:78px;
+  background:linear-gradient(180deg,#150026 0%,#0d0018 100%);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:14px 0;
+  gap:6px;
+  flex-shrink:0;
+  box-shadow:4px 0 24px rgba(176,38,255,0.15);
+  z-index:10;
+}
+.logo{
+  width:46px;height:46px;border-radius:12px;
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:15px;color:#fff;
+  box-shadow:var(--glow),var(--glow2);
+  margin-bottom:14px;
+  letter-spacing:-0.5px;
+  animation:pulseLogo 2.6s ease-in-out infinite;
+}
+@keyframes pulseLogo{
+  0%,100%{box-shadow:0 0 14px rgba(176,38,255,0.6),0 0 20px rgba(255,43,214,0.4);}
+  50%{box-shadow:0 0 26px rgba(176,38,255,0.95),0 0 34px rgba(255,43,214,0.75);}
+}
+.nav-btn{
+  width:56px;height:56px;
+  border-radius:14px;
+  background:rgba(176,38,255,0.06);
+  border:1px solid transparent;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;
+  color:var(--muted);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:0.3px;
+  cursor:pointer;
+  transition:all 0.25s ease;
+  text-transform:uppercase;
+  position:relative;
+}
+.nav-btn .ico{font-size:20px;line-height:1;}
+.nav-btn:active{transform:scale(0.94);}
+.nav-btn.active{
+  background:linear-gradient(135deg,rgba(176,38,255,0.28),rgba(255,43,214,0.22));
+  border-color:var(--border);
+  color:#fff;
+  box-shadow:var(--glow);
+}
+.nav-btn.active::before{
+  content:'';
+  position:absolute;
+  left:-14px;top:50%;transform:translateY(-50%);
+  width:3px;height:26px;border-radius:2px;
+  background:linear-gradient(180deg,var(--neon),var(--neon2));
+  box-shadow:var(--glow);
+}
+
+/* ===== MAIN ===== */
+#main{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  min-width:0;
+}
+#topbar{
+  padding:14px 18px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(20,0,36,0.6);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  flex-shrink:0;
+}
+#topbar h1{
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:0.5px;
+  background:linear-gradient(90deg,#fff,var(--neon3));
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.status-pill{
+  display:flex;align-items:center;gap:6px;
+  font-size:10px;font-weight:700;color:#7dff9b;
+  background:rgba(125,255,155,0.1);
+  border:1px solid rgba(125,255,155,0.35);
+  padding:4px 10px;border-radius:99px;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.dot{
+  width:6px;height:6px;border-radius:50%;
+  background:#7dff9b;
+  box-shadow:0 0 8px #7dff9b;
+  animation:blink 1.5s infinite;
+}
+@keyframes blink{50%{opacity:0.35;}}
+
+#content{
+  flex:1;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding:16px 14px 90px;
+  -webkit-overflow-scrolling:touch;
+  scroll-behavior:smooth;
+}
+#content::-webkit-scrollbar{width:0;}
+
+.page{display:none;animation:fadeUp 0.35s ease;}
+.page.active{display:block;}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== PANELS ===== */
+.panel{
+  background:linear-gradient(145deg,rgba(34,13,58,0.9),rgba(20,0,36,0.9));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.panel-title{
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:var(--neon3);
+  margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+.panel-title::before{
+  content:'';
+  width:3px;height:12px;border-radius:2px;
+  background:linear-gradient(180deg,var(--neon),var(--neon2));
+  box-shadow:var(--glow);
+}
+
+/* ===== HOME ===== */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat{
+  background:linear-gradient(145deg,rgba(176,38,255,0.12),rgba(255,43,214,0.06));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px;
+  position:relative;
+  overflow:hidden;
+}
+.stat::after{
+  content:'';position:absolute;top:-20px;right:-20px;
+  width:60px;height:60px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,43,214,0.25),transparent 70%);
+}
+.stat-label{font-size:9px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;margin-bottom:6px;}
+.stat-value{font-size:20px;font-weight:900;color:#fff;text-shadow:0 0 12px rgba(176,38,255,0.6);}
+.stat-sub{font-size:9px;color:var(--neon3);margin-top:2px;font-weight:600;}
+
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.qa{
+  background:linear-gradient(135deg,rgba(176,38,255,0.2),rgba(255,43,214,0.12));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px 10px;
+  color:#fff;
+  font-size:11px;font-weight:800;
+  text-transform:uppercase;letter-spacing:0.6px;
+  cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:all 0.2s;
+  text-align:center;
+}
+.qa .ico{font-size:22px;}
+.qa:active{transform:scale(0.95);box-shadow:var(--glow);}
+
+/* ===== VALUES / SEARCH ===== */
+.search-wrap{position:relative;margin-bottom:12px;}
+.search-input{
+  width:100%;
+  padding:12px 14px 12px 40px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(10,0,20,0.7);
+  color:#fff;
+  font-size:14px;
+  outline:none;
+  transition:all 0.2s;
+}
+.search-input:focus{
+  border-color:var(--neon);
+  box-shadow:0 0 0 3px rgba(176,38,255,0.18);
+}
+.search-input::placeholder{color:var(--muted);}
+.search-icon{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  font-size:15px;color:var(--neon3);pointer-events:none;
+}
+
+.pet-item{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(145deg,rgba(34,13,58,0.85),rgba(20,0,36,0.85));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:11px 12px;
+  margin-bottom:8px;
+  transition:all 0.2s;
+}
+.pet-item:active{transform:scale(0.985);}
+.pet-emoji{
+  font-size:24px;width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,rgba(176,38,255,0.25),rgba(255,43,214,0.18));
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.pet-info{flex:1;min-width:0;}
+.pet-name{font-size:13px;font-weight:800;color:#fff;margin-bottom:2px;}
+.pet-tier{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:var(--muted);}
+.pet-tier.legendary{color:#ffd700;}
+.pet-tier.ultra{color:#ff6ec7;}
+.pet-tier.rare{color:#5eb7ff;}
+.pet-tier.uncommon{color:#7dff9b;}
+.pet-value{
+  font-size:13px;font-weight:900;color:var(--neon3);
+  text-shadow:0 0 10px rgba(255,43,214,0.5);
+  text-align:right;flex-shrink:0;
+}
+.watch-btn{
+  background:none;border:none;font-size:18px;cursor:pointer;
+  padding:4px;flex-shrink:0;
+  transition:transform 0.2s;
+  filter:grayscale(1) brightness(0.7);
+}
+.watch-btn.watched{filter:none;}
+.watch-btn:active{transform:scale(1.3);}
+
+.empty-state{
+  text-align:center;padding:30px 16px;color:var(--muted);
+  font-size:13px;
+}
+
+/* ===== TRADE ===== */
+.trade-side{margin-bottom:12px;}
+.trade-side-title{
+  font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:1px;color:var(--neon3);margin-bottom:8px;
+}
+.trade-input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(10,0,20,0.7);
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  outline:none;
+  margin-bottom:8px;
+}
+.trade-input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(176,38,255,0.18);}
+.trade-btns{display:flex;gap:8px;}
+.trade-btn{
+  flex:1;
+  padding:10px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(176,38,255,0.22),rgba(255,43,214,0.14));
+  color:#fff;
+  font-size:12px;font-weight:800;
+  cursor:pointer;
+  transition:all 0.2s;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.trade-btn:active{transform:scale(0.96);box-shadow:var(--glow);}
+.trade-result{
+  background:linear-gradient(145deg,rgba(176,38,255,0.16),rgba(255,43,214,0.1));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:16px;
+  text-align:center;
+  margin-top:12px;
+}
+.trade-result-label{
+  font-size:10px;text-transform:uppercase;letter-spacing:1px;
+  color:var(--muted);font-weight:700;margin-bottom:6px;
+}
+.trade-result-value{
+  font-size:26px;font-weight:900;
+  text-shadow:0 0 16px rgba(255,43,214,0.6);
+}
+.trade-result-value.win{color:#7dff9b;text-shadow:0 0 16px rgba(125,255,155,0.6);}
+.trade-result-value.lose{color:#ff5c7a;text-shadow:0 0 16px rgba(255,92,122,0.6);}
+.trade-result-value.even{color:var(--neon3);}
+.trade-result-verdict{
+  font-size:12px;font-weight:800;text-transform:uppercase;
+  letter-spacing:1px;margin-top:6px;
+}
+
+/* ===== MODULES ===== */
+.module{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 14px;
+  background:linear-gradient(145deg,rgba(34,13,58,0.85),rgba(20,0,36,0.85));
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:10px;
+  transition:all 0.25s;
+}
+.module.on{
+  background:linear-gradient(145deg,rgba(176,38,255,0.22),rgba(255,43,214,0.14));
+  box-shadow:0 0 20px rgba(176,38,255,0.3);
+  border-color:var(--neon);
+}
+.module-info{flex:1;min-width:0;margin-right:12px;}
+.module-name{font-size:13px;font-weight:800;color:#fff;margin-bottom:2px;}
+.module-desc{font-size:10px;color:var(--muted);line-height:1.35;}
+
+.switch{
+  width:50px;height:28px;
+  border-radius:99px;
+  background:rgba(90,60,120,0.6);
+  border:1px solid var(--border);
+  position:relative;
+  cursor:pointer;
+  transition:all 0.25s;
+  flex-shrink:0;
+}
+.switch::after{
+  content:'';
+  position:absolute;
+  top:2px;left:2px;
+  width:22px;height:22px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#c9a8ff,#fff);
+  transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+.switch.on{
+  background:linear-gradient(135deg,var(--neon),var(--neon2));
+  box-shadow:0 0 16px rgba(176,38,255,0.7), inset 0 0 8px rgba(255,255,255,0.15);
+  border-color:var(--neon2);
+}
+.switch.on::after{
+  left:24px;
+  background:linear-gradient(135deg,#fff,#ffd6f5);
+}
+
+/* ===== SETTINGS ===== */
+.field{margin-bottom:14px;}
+.field-label{
+  font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:0.8px;color:var(--neon3);margin-bottom:6px;
+}
+.field-input{
+  width:100%;
+  padding:12px 14px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:rgba(10,0,20,0.7);
+  color:#fff;
+  font-size:14px;
+  outline:none;
+  transition:all 0.2s;
+}
+.field-input:focus{border-color:var(--neon);box-shadow:0 0 0 3px rgba(176,38,255,0.18);}
+.reset-btn{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,92,122,0.5);
+  background:linear-gradient(135deg,rgba(255,92,122,0.2),rgba(255,92,122,0.08));
+  color:#ff8ba0;
+  font-size:13px;font-weight:800;
+  text-transform:uppercase;letter-spacing:0.8px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.reset-btn:active{transform:scale(0.97);box-shadow:0 0 16px rgba(255,92,122,0.4);}
+
+.toast{
+  position:fixed;
+  bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+  background:linear-gradient(135deg,rgba(176,38,255,0.95),rgba(255,43,214,0.9));
+  color:#fff;
+  padding:12px 20px;
+  border-radius:12px;
+  font-size:12px;font-weight:800;
+  letter-spacing:0.4px;
+  box-shadow:0 8px 32px rgba(176,38,255,0.6);
+  transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:1000;
+  white-space:nowrap;
+  max-width:90vw;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+@media (min-width:600px){
+  #sidebar{width:96px;}
+  .nav-btn{width:66px;height:62px;}
+  #content{padding:20px 24px 90px;}
+  .stat-grid,.quick-actions{grid-template-columns:repeat(3,1fr);}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="logo">AMX</div>
+    <button class="nav-btn active" data-page="home">
+      <span class="ico">🏠</span><span>Home</span>
+    </button>
+    <button class="nav-btn" data-page="values">
+      <span class="ico">💎</span><span>Values</span>
+    </button>
+    <button class="nav-btn" data-page="trade">
+      <span class="ico">🔄</span><span>Trade</span>
+    </button>
+    <button class="nav-btn" data-page="modules">
+      <span class="ico">⚙️</span><span>Mods</span>
+    </button>
+    <button class="nav-btn" data-page="settings">
+      <span class="ico">🎛️</span><span>Setup</span>
+    </button>
+  </aside>
+
+  <div id="main">
+    <header id="topbar">
+      <h1 id="pageTitle">HOME</h1>
+      <div class="status-pill"><span class="dot"></span>Online</div>
+    </header>
+
+    <div id="content">
+
+      <!-- HOME -->
+      <section class="page active" id="page-home">
+        <div class="panel">
+          <div class="panel-title">Dashboard</div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="stat-label">Status</div>
+              <div class="stat-value">READY</div>
+              <div class="stat-sub">All systems online</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Watchlist</div>
+              <div class="stat-value" id="watchCount">0</div>
+              <div class="stat-sub">Pets tracked</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Modules</div>
+              <div class="stat-value" id="modCount">0</div>
+              <div class="stat-sub">Active switches</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Demo Mode</div>
+              <div class="stat-value">SAFE</div>
+              <div class="stat-sub">No game link</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Quick Actions</div>
+          <div class="quick-actions">
+            <button class="qa" onclick="goPage('values')">
+              <span class="ico">💎</span>Pet Values
+            </button>
+            <button class="qa" onclick="goPage('trade')">
+              <span class="ico">🔄</span>Trade Calc
+            </button>
+            <button class="qa" onclick="goPage('modules')">
+              <span class="ico">⚙️</span>Modules
+            </button>
+            <button class="qa" onclick="goPage('settings')">
+              <span class="ico">🎛️</span>Settings
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">About</div>
+          <p style="font-size:12px;line-height:1.6;color:var(--muted);">
+            ADOPT ME X is a <strong style="color:var(--neon3);">companion demo website</strong>.
+            It does not connect to Roblox, does not modify the game, and cannot
+            freeze, steal, or affect any pets or players. All values and controls are
+            for personal reference and entertainment only.
+          </p>
+        </div>
+      </section>
+
+      <!-- VALUES -->
+      <section class="page" id="page-values">
+        <div class="panel">
+          <div class="panel-title">Pet Search</div>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="petSearch" placeholder="Search pets..." autocomplete="off">
+          </div>
+          <div id="petList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">⭐ Watchlist</div>
+          <div id="watchList">
+            <div class="empty-state">No pets watched yet. Tap the star on any pet.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRADE -->
+      <section class="page" id="page-trade">
+        <div class="panel">
+          <div class="panel-title">Trade Calculator</div>
+
+          <div class="trade-side">
+            <div class="trade-side-title">Your Offer</div>
+            <input class="trade-input" id="tradeA" type="number" inputmode="decimal" placeholder="Enter value..." min="0">
+            <div class="trade-btns">
+              <button class="trade-btn" onclick="addTrade('A',100)">+100</button>
+              <button class="trade-btn" onclick="addTrade('A',500)">+500</button>
+              <button class="trade-btn" onclick="addTrade('A',1000)">+1000</button>
+              <button class="trade-btn" onclick="clearTrade('A')">Clear</button>
+            </div>
+          </div>
+
+          <div class="trade-side">
+            <div class="trade-side-title">Their Offer</div>
+            <input class="trade-input" id="tradeB" type="number" inputmode="decimal" placeholder="Enter value..." min="0">
+            <div class="trade-btns">
+              <button class="trade-btn" onclick="addTrade('B',100)">+100</button>
+              <button class="trade-btn" onclick="addTrade('B',500)">+500</button>
+              <button class="trade-btn" onclick="addTrade('B',1000)">+1000</button>
+              <button class="trade-btn" onclick="clearTrade('B')">Clear</button>
+            </div>
+          </div>
+
+          <div class="trade-result" id="tradeResult" style="display:none;">
+            <div class="trade-result-label">Result</div>
+            <div class="trade-result-value" id="tradeDiff">0</div>
+            <div class="trade-result-verdict" id="tradeVerdict"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Note</div>
+          <p style="font-size:12px;line-height:1.6;color:var(--muted);">
+            This calculator only compares the numbers you type. It does not pull live
+            values from Adopt Me and cannot read your actual inventory.
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULES -->
+      <section class="page" id="page-modules">
+        <div class="panel">
+          <div class="panel-title">Modules</div>
+          <div id="moduleList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Notice</div>
+          <p style="font-size:12px;line-height:1.6;color:var(--muted);">
+            These switches are visual-only demo controls for the interface.
+            They do not affect Roblox or Adopt Me in any way.
+          </p>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="panel">
+          <div class="panel-title">Display Name</div>
+          <div class="field">
+            <div class="field-label">Your Name</div>
+            <input class="field-input" id="setName" placeholder="Enter name..." maxlength="24">
+          </div>
+          <div class="field">
+            <div class="field-label">Preferred Theme</div>
+            <input class="field-input" id="setTheme" placeholder="e.g. neon purple" maxlength="24">
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Preferences</div>
+          <div class="module" id="pref1" style="margin-bottom:10px;">
+            <div class="module-info">
+              <div class="module-name">Auto-save watchlist</div>
+              <div class="module-desc">Keep your starred pets stored locally</div>
+            </div>
+            <div class="switch on" data-pref="autoSave"></div>
+          </div>
+          <div class="module" id="pref2">
+            <div class="module-info">
+              <div class="module-name">Sound effects</div>
+              <div class="module-desc">Play a soft click on switch toggles</div>
+            </div>
+            <div class="switch" data-pref="sound"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Danger Zone</div>
+          <button class="reset-btn" onclick="resetAll()">Reset All Data</button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">Saved</div>
+          <p style="font-size:12px;line-height:1.6;color:var(--muted);" id="savedInfo">
+            Nothing saved yet.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Saved</div>
+
+<script>
+/* =========================================
+   ADOPT ME X — single-file app
+   ========================================= */
+
+/* ---------- STATE ---------- */
+const STORAGE_KEY = 'amx_state_v1';
+
+const defaultState = {
+  name: '',
+  theme: '',
+  watchlist: [],
+  modules: {
+    autoFarm: false,
+    instaTrade: false,
+    petGen: false,
+    antiFreeze: false,
+    speedBoost: false,
+    autoAccept: false
+  },
+  prefs: {
+    autoSave: true,
+    sound: false
+  }
+};
+
+let state = loadState();
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(defaultState));
+    const parsed = JSON.parse(raw);
+    return {
+      ...defaultState,
+      ...parsed,
+      modules: {...defaultState.modules, ...(parsed.modules||{})},
+      prefs: {...defaultState.prefs, ...(parsed.prefs||{})}
+    };
+  }catch(e){
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    updateSavedInfo();
+  }catch(e){}
+}
+
+/* ---------- PET DATA ---------- */
+const PETS = [
+  {name:'Shadow Dragon', emoji:'🐉', tier:'legendary', value:42000},
+  {name:'Bat Dragon', emoji:'🦇', tier:'legendary', value:38000},
+  {name:'Frost Dragon', emoji:'❄️', tier:'legendary', value:35000},
+  {name:'Giraffe', emoji:'🦒', tier:'legendary', value:31000},
+  {name:'Owl', emoji:'🦉', tier:'legendary', value:24000},
+  {name:'Parrot', emoji:'🦜', tier:'legendary', value:22000},
+  {name:'Crow', emoji:'🐦', tier:'legendary', value:21000},
+  {name:'Evil Unicorn', emoji:'🦄', tier:'legendary', value:18000},
+  {name:'Arctic Reindeer', emoji:'🦌', tier:'legendary', value:15000},
+  {name:'Queen Bee', emoji:'🐝', tier:'legendary', value:14000},
+  {name:'King Bee', emoji:'🐝', tier:'legendary', value:9000},
+  {name:'Kangaroo', emoji:'🦘', tier:'legendary', value:11000},
+  {name:'Turtle', emoji:'🐢', tier:'legendary', value:10000},
+  {name:'Unicorn', emoji:'🦄', tier:'legendary', value:8000},
+  {name:'Dragon', emoji:'🐲', tier:'legendary', value:7500},
+  {name:'Golden Penguin', emoji:'🐧', tier:'legendary', value:7000},
+  {name:'Albino Monkey', emoji:'🐒', tier:'legendary', value:6500},
+  {name:'Monkey King', emoji:'🐵', tier:'legendary', value:6000},
+  {name:'Arctic Fox', emoji:'🦊', tier:'ultra', value:5500},
+  {name:'Zombie Buffalo', emoji:'🐃', tier:'ultra', value:5000},
+  {name:'Skele-Rex', emoji:'🦖', tier:'ultra', value:4500},
+  {name:'T-Rex', emoji:'🦖', tier:'ultra', value:4000},
+  {name:'Frost Fury', emoji:'🐾', tier:'ultra', value:3800},
+  {name:'Guardian Lion', emoji:'🦁', tier:'ultra', value:3500},
+  {name:'Golden Rat', emoji:'🐭', tier:'ultra', value:3200},
+  {name:'Golden Unicorn', emoji:'🦄', tier:'ultra', value:3000},
+  {name:'Golden Dragon', emoji:'🐲', tier:'ultra', value:2800},
+  {name:'Toy Monkey', emoji:'🐵', tier:'ultra', value:2600},
+  {name:'Business Monkey', emoji:'🐵', tier:'ultra', value:2500},
+  {name:'Ninja Monkey', emoji:'🐵', tier:'ultra', value:2400},
+  {name:'Silly Duck', emoji:'🦆', tier:'ultra', value:2200},
+  {name:'Panda', emoji:'🐼', tier:'ultra', value:2000},
+  {name:'Red Panda', emoji:'🐼', tier:'ultra', value:1800},
+  {name:'Polar Bear', emoji:'🐻‍❄️', tier:'ultra', value:1600},
+  {name:'Lion', emoji:'🦁', tier:'ultra', value:1500},
+  {name:'Zebra', emoji:'🦓', tier:'rare', value:1400},
+  {name:'Swan', emoji:'🦢', tier:'rare', value:1300},
+  {name:'Flamingo', emoji:'🦩', tier:'rare', value:1200},
+  {name:'Ride Potion', emoji:'🧪', tier:'rare', value:1100},
+  {name:'Fly Potion', emoji:'🧪', tier:'rare', value:1000},
+  {name:'Dodo', emoji:'🦤', tier:'rare', value:950},
+  {name:'Ride Cobra', emoji:'🐍', tier:'rare', value:900},
+  {name:'Crocodile', emoji:'🐊', tier:'rare', value:850},
+  {name:'Cheetah', emoji:'🐆', tier:'rare', value:800},
+  {name:'Brown Bear', emoji:'🐻', tier:'rare', value:750},
+  {name:'Polar Bear Cub', emoji:'🐻‍❄️', tier:'rare', value:700},
+  {name:'Platypus', emoji:'🦆', tier:'rare', value:650},
+  {name:'Ibis', emoji:'🦩', tier:'rare', value:600},
+  {name:'Rock', emoji:'🪨', tier:'rare', value:550},
+  {name:'Silly Cat', emoji:'🐱', tier:'rare', value:500},
+  {name:'Robo Dog', emoji:'🤖', tier:'rare', value:480},
+  {name:'Golden Ladybug', emoji:'🐞', tier:'uncommon', value:450},
+  {name:'Ladybug', emoji:'🐞', tier:'uncommon', value:400},
+  {name:'Beaver', emoji:'🦫', tier:'uncommon', value:380},
+  {name:'Bunny', emoji:'🐰', tier:'uncommon', value:350},
+  {name:'Rabbit', emoji:'🐇', tier:'uncommon', value:320},
+  {name:'Pig', emoji:'🐷', tier:'uncommon', value:300},
+  {name:'Frog', emoji:'🐸', tier:'uncommon', value:280},
+  {name:'Dog', emoji:'🐶', tier:'uncommon', value:250},
+  {name:'Cat', emoji:'🐱', tier:'uncommon', value:230},
+  {name:'Otter', emoji:'🦦', tier:'uncommon', value:220},
+  {name:'Duck', emoji:'🦆', tier:'uncommon', value:200},
+  {name:'Chicken', emoji:'🐔', tier:'uncommon', value:180},
+  {name:'Cow', emoji:'🐮', tier:'uncommon', value:160},
+  {name:'Bandicoot', emoji:'🐀', tier:'rare', value:150}
+];
+
+const MODULE_LIST = [
+  {key:'autoFarm',    name:'Auto Farm',      desc:'Demo switch — visual only, no game effect.'},
+  {key:'instaTrade',  name:'Instant Trade',  desc:'Demo switch — visual only, no game effect.'},
+  {key:'petGen',      name:'Pet Generator',  desc:'Demo switch — visual only, no game effect.'},
+  {key:'antiFreeze',  name:'Anti Freeze',    desc:'Demo switch — visual only, no game effect.'},
+  {key:'speedBoost',  name:'Speed Boost',    desc:'Demo switch — visual only, no game effect.'},
+  {key:'autoAccept',  name:'Auto Accept',    desc:'Demo switch — visual only, no game effect.'}
+];
+
+/* ---------- TOAST ---------- */
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 1800);
+}
+
+/* ---------- PAGE NAVIGATION ---------- */
+function goPage(page){
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.classList.toggle('active', b.dataset.page === page);
+  });
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.toggle('active', p.id === 'page-'+page);
+  });
+  const titles = {
+    home:'HOME', values:'VALUES', trade:'TRADE',
+    modules:'MODULES', settings:'SETTINGS'
+  };
+  document.getElementById('pageTitle').textContent = titles[page] || 'HOME';
+  document.getElementById('content').scrollTop = 0;
+}
+
+document.querySelectorAll('.nav-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    goPage(btn.dataset.page);
+    if(state.prefs.sound) playClick();
+  });
+});
+
+/* ---------- SOUND (simple beep, demo) ---------- */
+let audioCtx = null;
+function playClick(){
+  try{
+    if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.frequency.value = 880;
+    o.type = 'sine';
+    g.gain.value = 0.04;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start();
+    o.stop(audioCtx.currentTime + 0.06);
+  }catch(e){}
+}
+
+/* ---------- PETS ---------- */
+function renderPets(filter=''){
+  const list = document.getElementById('petList');
+  const q = filter.trim().toLowerCase();
+  const filtered = PETS.filter(p=>p.name.toLowerCase().includes(q));
+  if(filtered.length === 0){
+    list.innerHTML = '<div class="empty-state">No pets match "'+escapeHtml(q)+'".</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(p=>{
+    const watched = state.watchlist.includes(p.name);
+    return `
+      <div class="pet-item">
+        <div class="pet-emoji">${p.emoji}</div>
+        <div class="pet-info">
+          <div class="pet-name">${escapeHtml(p.name)}</div>
+          <div class="pet-tier ${p.tier}">${p.tier}</div>
+        </div>
+        <div class="pet-value">${formatValue(p.value)}</div>
+        <button class="watch-btn ${watched?'watched':''}" data-pet="${escapeHtml(p.name)}" aria-label="Toggle watch">${watched?'⭐':'☆'}</button>
+      </div>
+    `;
+  }).join('');
+
+  list.querySelectorAll('.watch-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const name = btn.dataset.pet;
+      toggleWatch(name);
+      renderPets(document.getElementById('petSearch').value);
+      renderWatchlist();
+      updateStats();
+    });
+  });
+}
+
+function renderWatchlist(){
+  const list = document.getElementById('watchList');
+  if(state.watchlist.length === 0){
+    list.innerHTML = '<div class="empty-state">No pets watched yet. Tap the star on any pet.</div>';
+    return;
+  }
+  list.innerHTML = state.watchlist.map(name=>{
+    const p = PETS.find(x=>x.name === name);
+    if(!p) return '';
+    return `
+      <div class="pet-item">
+        <div class="pet-emoji">${p.emoji}</div>
+        <div class="pet-info">
+          <div class="pet-name">${escapeHtml(p.name)}</div>
+          <div class="pet-tier ${p.tier}">${p.tier}</div>
+        </div>
+        <div class="pet-value">${formatValue(p.value)}</div>
+        <button class="watch-btn watched" data-pet="${escapeHtml(p.name)}" aria-label="Remove">⭐</button>
+      </div>
+    `;
+  }).join('');
+  list.querySelectorAll('.watch-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      toggleWatch(btn.dataset.pet);
+      renderPets(document.getElementById('petSearch').value);
+      renderWatchlist();
+      updateStats();
+    });
+  });
+}
+
+function toggleWatch(name){
+  const idx = state.watchlist.indexOf(name);
+  if(idx === -1){
+    state.watchlist.push(name);
+    toast('⭐ Added to watchlist');
+  } else {
+    state.watchlist.splice(idx, 1);
+    toast('Removed from watchlist');
+  }
+  saveState();
+}
+
+/* ---------- TRADE CALCULATOR ---------- */
+function addTrade(side, amount){
+  const el = document.getElementById('trade'+side);
+  const current = parseFloat(el.value) || 0;
+  el.value = current + amount;
+  updateTrade();
+  if(state.prefs.sound) playClick();
+}
+function clearTrade(side){
+  document.getElementById('trade'+side).value = '';
+  updateTrade();
+}
+function updateTrade(){
+  const a = parseFloat(document.getElementById('tradeA').value) || 0;
+  const b = parseFloat(document.getElementById('tradeB').value) || 0;
+  const resultBox = document.getElementById('tradeResult');
+  const diffEl = document.getElementById('tradeDiff');
+  const verdictEl = document.getElementById('tradeVerdict');
+
+  if(a === 0 && b === 0){
+    resultBox.style.display = 'none';
+    return;
+  }
+  resultBox.style.display = 'block';
+  const diff = a - b;
+  diffEl.classList.remove('win','lose','even');
+  if(Math.abs(diff) < 1){
+    diffEl.textContent = '0';
+    diffEl.classList.add('even');
+    verdictEl.textContent = 'Fair trade';
+    verdictEl.style.color = 'var(--neon3)';
+  } else if(diff > 0){
+    diffEl.textContent = '+'+formatValue(Math.abs(diff));
+    diffEl.classList.add('win');
+    verdictEl.textContent = 'You win this trade';
+    verdictEl.style.color = '#7dff9b';
+  } else {
+    diffEl.textContent = '-'+formatValue(Math.abs(diff));
+    diffEl.classList.add('lose');
+    verdictEl.textContent = 'You lose this trade';
+    verdictEl.style.color = '#ff5c7a';
+  }
+}
+['tradeA','tradeB'].forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener('input', updateTrade);
+});
+
+/* ---------- MODULES ---------- */
+function renderModules(){
+  const list = document.getElementById('moduleList');
+  list.innerHTML = MODULE_LIST.map(m=>{
+    const on = state.modules[m.key];
+    return `
+      <div class="module ${on?'on':''}" data-key="${m.key}">
+        <div class="module-info">
+          <div class="module-name">${m.name}</div>
+          <div class="module-desc">${m.desc}</div>
+        </div>
+        <div class="switch ${on?'on':''}" data-switch="${m.key}"></div>
+      </div>
+    `;
+  }).join('');
+
+  list.querySelectorAll('.module').forEach(mod=>{
+    mod.addEventListener('click', ()=>{
+      const key = mod.dataset.key;
+      toggleModule(key);
+    });
+  });
+}
+
+function toggleModule(key){
+  state.modules[key] = !state.modules[key];
+  saveState();
+  renderModules();
+  updateStats();
+  if(state.prefs.sound) playClick();
+  toast(state.modules[key] ? '✓ '+key+' enabled' : '✗ '+key+' disabled');
+}
+
+/* ---------- SETTINGS ---------- */
+function initSettings(){
+  document.getElementById('setName').value = state.name || '';
+  document.getElementById('setTheme').value = state.theme || '';
+
+  document.getElementById('setName').addEventListener('input', e=>{
+    state.name = e.target.value;
+    saveState();
+  });
+  document.getElementById('setTheme').addEventListener('input', e=>{
+    state.theme = e.target.value;
+    saveState();
+  });
+
+  // Pref switches
+  document.querySelectorAll('[data-pref]').forEach(sw=>{
+    const key = sw.dataset.pref;
+    sw.classList.toggle('on', !!state.prefs[key]);
+    sw.addEventListener('click', ()=>{
+      state.prefs[key] = !state.prefs[key];
+      saveState();
+      sw.classList.toggle('on', state.prefs[key]);
+      if(state.prefs.sound) playClick();
+      toast(key + (state.prefs[key] ? ' ON' : ' OFF'));
+    });
+  });
+}
+
+function resetAll(){
+  if(!confirm('Reset ALL saved data? This clears watchlist, modules, settings.')) return;
+  state = JSON.parse(JSON.stringify(defaultState));
+  saveState();
+  renderPets('');
+  renderWatchlist();
+  renderModules();
+  initSettings();
+  document.getElementById('setName').value = '';
+  document.getElementById('setTheme').value = '';
+  document.querySelectorAll('[data-pref]').forEach(sw=>{
+    sw.classList.toggle('on', !!state.prefs[sw.dataset.pref]);
+  });
+  updateStats();
+  updateSavedInfo();
+  toast('All data reset');
+}
+
+function updateSavedInfo(){
+  const el = document.getElementById('savedInfo');
+  if(!el) return;
+  const wl = state.watchlist.length;
+  const mc = Object.values(state.modules).filter(Boolean).length;
+  el.textContent = `Watchlist: ${wl} pet${wl===1?'':'s'} · Modules on: ${mc} · Name: ${state.name || '—'}`;
+}
+
+/* ---------- STATS ---------- */
+function updateStats(){
+  document.getElementById('watchCount').textContent = state.watchlist.length;
+  document.getElementById('modCount').textContent =
+    Object.values(state.modules).filter(Boolean).length;
+}
+
+/* ---------- HELPERS ---------- */
+function formatValue(n){
+  if(n >= 1000) return (n/1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'k';
+  return String(n);
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+/* ---------- INIT ---------- */
+function init(){
+  renderPets('');
+  renderWatchlist();
+  renderModules();
+  initSettings();
+  updateStats();
+  updateSavedInfo();
+
+  const searchEl = document.getElementById('petSearch');
+  searchEl.addEventListener('input', e=>{
+    renderPets(e.target.value);
+  });
+}
+
+init();
+
+// Expose to inline onclick handlers
+window.goPage = goPage;
+window.addTrade = addTrade;
+window.clearTrade = clearTrade;
+window.resetAll = resetAll;
+</script>
+</body>
+</html>
